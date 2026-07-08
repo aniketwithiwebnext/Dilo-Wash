@@ -70,9 +70,12 @@ export default function Footer({ onNavigate }: FooterProps) {
         {/* Brand Information Column */}
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-bento-red flex items-center justify-center font-serif font-bold text-white text-base">
-              D
-            </div>
+            <img 
+              src="/logo.svg" 
+              alt="Dilo Wash Logo" 
+              className="h-10 w-auto" 
+              referrerPolicy="no-referrer"
+            />
             <span className="text-xl font-serif font-bold tracking-tight text-white">Dilo Wash</span>
           </div>
           <p className="text-bento-peach/75 text-xs leading-relaxed">

@@ -68,12 +68,15 @@ export default function Header({
           {/* Brand Logo & Title */}
           <div 
             onClick={() => onNavigate("home")} 
-            className="flex items-center gap-3 cursor-pointer group select-none"
+            className="flex items-center gap-2 cursor-pointer group select-none"
             id="brand-logo"
           >
-            <div className="w-8 h-8 bg-bento-red rounded-full flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <span className="text-white font-serif font-bold text-lg">D</span>
-            </div>
+            <img 
+              src="/logo.svg" 
+              alt="Dilo Wash Logo" 
+              className="h-11 w-auto group-hover:scale-105 transition-transform duration-300" 
+              referrerPolicy="no-referrer"
+            />
             <div>
               <h1 className="text-2xl font-serif font-bold tracking-tight text-bento-green flex items-center gap-1">
                 Dilo Wash

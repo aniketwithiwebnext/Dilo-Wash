@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { 
   ArrowRight, Flame, Sparkles, Award, ShieldCheck, Truck, Utensils, Star, 
-  Heart, ShoppingBag, Eye, Percent, Check, AlertCircle, ShoppingCart
+  Heart, ShoppingBag, Eye, Percent, Check, AlertCircle, ShoppingCart,
+  Volume2, VolumeX
 } from "lucide-react";
 import { Product } from "../types";
 
@@ -23,6 +24,15 @@ export default function HomeView({
   wishlist
 }: HomeViewProps) {
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   // Filter bestsellers and new arrivals
   const bestSellers = products.filter(p => p.isBestSeller).slice(0, 4);
@@ -72,9 +82,23 @@ export default function HomeView({
           
           {/* Main Hero Bento Card (Col span 12) */}
           <div className="lg:col-span-12 bg-bento-orange rounded-[32px] p-8 sm:p-12 text-white relative overflow-hidden flex flex-col justify-between min-h-[460px] shadow-sm">
+            {/* Background Video with elegant overlay */}
+            <div className="absolute inset-0 z-0">
+              <video 
+                ref={videoRef}
+                src="https://uvb1jhfvhtxczhoc.public.blob.vercel-storage.com/Rice_flour_falling_dark_stone_202607090329.mp4" 
+                autoPlay 
+                muted 
+                loop 
+                playsInline 
+                className="w-full h-full object-cover opacity-65 mix-blend-multiply"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-bento-orange via-bento-orange/70 to-transparent"></div>
+            </div>
+
             {/* Decorative circles */}
-            <div className="absolute -right-10 -bottom-10 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl"></div>
-            <div className="absolute -left-10 -top-10 w-40 h-40 bg-bento-red opacity-20 rounded-full blur-2xl"></div>
+            <div className="absolute -right-10 -bottom-10 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl z-0"></div>
+            <div className="absolute -left-10 -top-10 w-40 h-40 bg-bento-red opacity-20 rounded-full blur-2xl z-0"></div>
             
             <div className="z-10 max-w-xl">
               <span className="uppercase tracking-widest text-xs font-mono font-bold bg-bento-red/20 px-3 py-1.5 rounded-full inline-block mb-4 border border-white/10">
@@ -103,6 +127,16 @@ export default function HomeView({
                 Our Heritage
               </button>
             </div>
+
+            {/* Mute/Unmute Toggle Button */}
+            <button
+              onClick={toggleMute}
+              className="absolute bottom-6 right-6 sm:bottom-12 sm:right-12 z-20 bg-black/40 hover:bg-black/60 text-white p-3 rounded-full backdrop-blur-md border border-white/15 transition-all active:scale-95 shadow-lg flex items-center justify-center cursor-pointer"
+              aria-label={isMuted ? "Unmute video" : "Mute video"}
+              title={isMuted ? "Unmute" : "Mute"}
+            >
+              {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            </button>
           </div>
 
         </div>
