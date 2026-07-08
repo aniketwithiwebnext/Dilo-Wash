@@ -1,0 +1,6 @@
+{
+  "name": "Dilo Wash - Premium Indian Snacks Store",
+  "description": "Premium online eCommerce store for authentic Indian snacks in Canada, featuring a shop, dynamic cart, checkout, user accounts, and an admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
